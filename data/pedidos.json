@@ -1,0 +1,178 @@
+[
+  {
+    "numero": "EN-261204-7307",
+    "creado": "2026-12-04T21:23:55.348Z",
+    "fecha": "4/12/2026, 4:23:55 p. m.",
+    "nombre": "José Antonio Herrera",
+    "telefono": "908675834",
+    "tipoEntrega": "Recojo en tienda",
+    "direccion": "",
+    "distrito": "",
+    "referencia": "",
+    "pago": "Yape o Plin",
+    "items": [
+      {
+        "id": 1,
+        "nombre": "King Kong tradicional",
+        "precio": 18,
+        "cantidad": 1,
+        "subtotal": 18
+      },
+      {
+        "id": 2,
+        "nombre": "Alfajores tradicionales",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      },
+      {
+        "id": 3,
+        "nombre": "Natilla artesanal",
+        "precio": 10,
+        "cantidad": 1,
+        "subtotal": 10
+      },
+      {
+        "id": 4,
+        "nombre": "Turrón",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      },
+      {
+        "id": 5,
+        "nombre": "Chocotejas",
+        "precio": 3.5,
+        "cantidad": 1,
+        "subtotal": 3.5
+      },
+      {
+        "id": 6,
+        "nombre": "Panettone",
+        "precio": 22,
+        "cantidad": 1,
+        "subtotal": 22
+      },
+      {
+        "id": 7,
+        "nombre": "Machacado de membrillo",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      },
+      {
+        "id": 8,
+        "nombre": "Cocadas",
+        "precio": 7,
+        "cantidad": 1,
+        "subtotal": 7
+      },
+      {
+        "id": 9,
+        "nombre": "Tofis",
+        "precio": 1,
+        "cantidad": 1,
+        "subtotal": 1
+      },
+      {
+        "id": 10,
+        "nombre": "Guargüeros",
+        "precio": 4,
+        "cantidad": 1,
+        "subtotal": 4
+      },
+      {
+        "id": 11,
+        "nombre": "Chumbeque",
+        "precio": 2,
+        "cantidad": 1,
+        "subtotal": 2
+      }
+    ],
+    "total": 82.5,
+    "estado": "En preparación"
+  },
+  {
+    "numero": "EN-261204-2781",
+    "creado": "2026-12-04T21:34:25.839Z",
+    "fecha": "4/12/2026, 4:34:25 p. m.",
+    "nombre": "Juan Alex",
+    "telefono": "789576432",
+    "tipoEntrega": "Recojo en tienda",
+    "direccion": "",
+    "distrito": "",
+    "referencia": "",
+    "pago": "Yape o Plin",
+    "comprobantePago": "data/comprobantes/yape-1796420065836-3234.jpg",
+    "items": [
+      {
+        "id": 1,
+        "nombre": "King Kong tradicional",
+        "precio": 18,
+        "cantidad": 1,
+        "subtotal": 18
+      },
+      {
+        "id": 2,
+        "nombre": "Alfajores tradicionales",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      },
+      {
+        "id": 3,
+        "nombre": "Natilla artesanal",
+        "precio": 10,
+        "cantidad": 1,
+        "subtotal": 10
+      },
+      {
+        "id": 4,
+        "nombre": "Turrón",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      }
+    ],
+    "total": 38,
+    "estado": "Nuevo"
+  },
+  {
+    "numero": "EN-261204-3763",
+    "creado": "2026-12-04T21:35:27.030Z",
+    "fecha": "4/12/2026, 4:35:27 p. m.",
+    "nombre": "Natt",
+    "telefono": "789673423",
+    "tipoEntrega": "Recojo en tienda",
+    "direccion": "",
+    "distrito": "",
+    "referencia": "",
+    "pago": "Yape o Plin",
+    "comprobantePago": "data/comprobantes/yape-1796420127027-9471.jpg",
+    "items": [
+      {
+        "id": 5,
+        "nombre": "Chocotejas",
+        "precio": 3.5,
+        "cantidad": 1,
+        "subtotal": 3.5
+      },
+      {
+        "id": 4,
+        "nombre": "Turrón",
+        "precio": 5,
+        "cantidad": 1,
+        "subtotal": 5
+      },
+      {
+        "id": 3,
+        "nombre": "Natilla artesanal",
+        "precio": 10,
+        "cantidad": 1,
+        "subtotal": 10
+      }
+    ],
+    "total": 18.5,
+    "estado": "Nuevo"
+  }
+]

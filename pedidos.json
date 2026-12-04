@@ -1,0 +1,55 @@
+[
+  {
+    "numero": "EN-261204-4821",
+    "creado": "2026-12-04T19:15:00.000Z",
+    "fecha": "4/12/2026, 2:15:00 p. m.",
+    "nombre": "Lucía Paredes Mendoza",
+    "telefono": "987654321",
+    "tipoEntrega": "Delivery",
+    "direccion": "Av. Larco 742, Dpto. 301",
+    "distrito": "Víctor Larco Herrera",
+    "referencia": "Frente al parque, portón marrón",
+    "pago": "Yape o Plin",
+    "items": [
+      {
+        "id": 1,
+        "nombre": "Alfajor de penca",
+        "precio": 3.5,
+        "cantidad": 4,
+        "subtotal": 14
+      },
+      {
+        "id": 2,
+        "nombre": "King Kong de manjarblanco",
+        "precio": 18,
+        "cantidad": 1,
+        "subtotal": 18
+      }
+    ],
+    "total": 32,
+    "estado": "En preparación"
+  },
+  {
+    "numero": "EN-261204-7390",
+    "creado": "2026-12-04T20:05:00.000Z",
+    "fecha": "4/12/2026, 3:05:00 p. m.",
+    "nombre": "Carlos Alberto Quispe",
+    "telefono": "912345678",
+    "tipoEntrega": "Recojo en tienda",
+    "direccion": "",
+    "distrito": "",
+    "referencia": "",
+    "pago": "Efectivo",
+    "items": [
+      {
+        "id": 3,
+        "nombre": "Turrón norteño",
+        "precio": 12,
+        "cantidad": 2,
+        "subtotal": 24
+      }
+    ],
+    "total": 24,
+    "estado": "Nuevo"
+  }
+]

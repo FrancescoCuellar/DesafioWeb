@@ -1,0 +1,856 @@
+/* ==========================================================
+   DULCERÍA EL NORTEÑO - Estilos propios
+   Paleta: cacao, algarrobo, oro de Sipán y manjar.
+   ========================================================== */
+
+:root {
+    --cacao: #2b1810;
+    --algarrobo: #59351f;
+    --sipan: #d9a441;
+    --sipan-osc: #b77b35;
+    --manjar: #f7ecd6;
+    --papel: #fffbf3;
+    --aji: #b8412f;
+    --texto: #3a2418;
+    --suave: #755a47;
+    --linea: #e6d4b4;
+
+    --f-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+    --f-texto: "DM Sans", "Segoe UI", Arial, sans-serif;
+
+    --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='18' viewBox='0 0 20 18'%3E%3Cpath d='M0 15h4v-4h4V7h4v4h4v4h4' fill='none' stroke='%23d9a441' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ---------- Base ---------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+body {
+    font-family: var(--f-texto);
+    background-color: var(--papel);
+    color: var(--texto);
+    margin: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    color: var(--algarrobo);
+}
+
+a {
+    color: var(--sipan-osc);
+}
+
+:focus-visible {
+    outline: 3px solid var(--sipan);
+    outline-offset: 2px;
+}
+
+.saltar-contenido {
+    position: absolute;
+    left: -999px;
+    top: 8px;
+    background: var(--sipan);
+    color: var(--cacao);
+    padding: 8px 14px;
+    border-radius: 8px;
+    z-index: 2000;
+}
+
+.saltar-contenido:focus {
+    left: 8px;
+}
+
+/* ---------- Menú ---------- */
+.navbar-norteno {
+    background-color: var(--cacao);
+    border-bottom: 3px solid var(--sipan);
+}
+
+.navbar-brand {
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    color: var(--sipan) !important;
+    letter-spacing: 0.5px;
+}
+
+.navbar-norteno .nav-link {
+    color: var(--manjar) !important;
+}
+
+.navbar-norteno .nav-link:hover,
+.navbar-norteno .nav-link:focus {
+    color: var(--sipan) !important;
+}
+
+.btn-carrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sipan);
+    color: var(--cacao);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 999px;
+}
+
+.btn-carrito:hover {
+    background: #e6b658;
+    color: var(--cacao);
+}
+
+.contador-carrito {
+    background: var(--cacao);
+    color: var(--manjar);
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contador-carrito[hidden] {
+    display: none;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+    position: relative;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(217, 164, 65, 0.18), transparent 45%),
+        linear-gradient(160deg, #2b1810 0%, #3a2013 55%, #59351f 100%);
+    color: var(--manjar);
+    padding: 90px 0 0;
+}
+
+.portada h1 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    color: #fff6e3;
+    margin-bottom: 18px;
+}
+
+.portada h2 {
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    font-weight: 500;
+    color: var(--sipan);
+    margin-bottom: 18px;
+}
+
+.subtitulo {
+    color: var(--sipan);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.portada-texto {
+    max-width: 52ch;
+    font-size: 1.08rem;
+    margin-bottom: 28px;
+}
+
+.greca {
+    height: 18px;
+    margin-top: 80px;
+    background-image: var(--greca);
+    background-repeat: repeat-x;
+    background-position: left center;
+}
+
+/* Ticket de favoritos */
+.ticket {
+    background: var(--papel);
+    color: var(--texto);
+    border-radius: 18px;
+    padding: 30px 28px;
+    outline: 2px dashed var(--sipan-osc);
+    outline-offset: -12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.ticket h2 {
+    font-size: 1.35rem;
+    color: var(--algarrobo);
+    margin-bottom: 14px;
+}
+
+.ticket-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ticket-lista li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea);
+}
+
+.ticket-lista li:last-child {
+    border-bottom: 0;
+}
+
+.ticket-lista .nombre {
+    flex: 1;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.ticket-lista .nombre small {
+    display: block;
+    font-weight: 400;
+    color: var(--suave);
+}
+
+.ticket-lista .precio {
+    font-size: 1rem;
+}
+
+.btn-mas {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cacao);
+    color: var(--sipan);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn-mas:hover {
+    background: var(--algarrobo);
+}
+
+/* ---------- Botones ---------- */
+.btn-dorado {
+    background-color: var(--sipan);
+    color: var(--cacao);
+    border: 0;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-dorado:hover,
+.btn-dorado:focus {
+    background-color: #c48f2f;
+    color: var(--cacao);
+}
+
+.btn-contorno {
+    background: transparent;
+    color: var(--manjar);
+    border: 2px solid var(--sipan);
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-contorno:hover {
+    background: var(--sipan);
+    color: var(--cacao);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+/* ---------- Cómo pedir ---------- */
+.como-pedir {
+    background: var(--manjar);
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.como-pedir h3 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.como-pedir ol {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+}
+
+.como-pedir li {
+    counter-increment: paso;
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 16px;
+}
+
+.como-pedir li:last-child {
+    margin-bottom: 0;
+}
+
+.como-pedir li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cacao);
+    color: var(--sipan);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.como-pedir strong {
+    display: block;
+}
+
+.como-pedir span {
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+
+/* ---------- Catálogo ---------- */
+.catalogo {
+    background-color: var(--manjar);
+}
+
+.barra-catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.buscador {
+    flex: 1 1 280px;
+}
+
+.orden {
+    flex: 0 1 260px;
+}
+
+.catalogo .form-control,
+.catalogo .form-select {
+    border-radius: 10px;
+    border-color: var(--linea);
+    padding: 11px 14px;
+    background-color: var(--papel);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.chip {
+    border: 1px solid var(--sipan-osc);
+    background: var(--papel);
+    color: var(--algarrobo);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: #f3e2bd;
+}
+
+.chip[aria-pressed="true"] {
+    background: var(--cacao);
+    border-color: var(--cacao);
+    color: var(--manjar);
+}
+
+.resumen-catalogo {
+    color: var(--suave);
+    margin-bottom: 20px;
+    min-height: 1.5em;
+}
+
+.producto-card {
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.producto-card:hover {
+    border-color: var(--sipan-osc);
+    box-shadow: 0 8px 22px rgba(89, 53, 31, 0.14);
+}
+
+.producto-imagen {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--manjar);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.etiqueta {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: var(--cacao);
+    color: var(--manjar);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+.etiqueta-linea {
+    position: static;
+    display: inline-block;
+}
+
+.producto-cuerpo {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.producto-cuerpo h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.producto-cuerpo p {
+    color: var(--suave);
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.producto-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.precio {
+    color: #8f5a1c;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.precio-grande {
+    font-size: 1.7rem;
+}
+
+.enlace-detalle {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--algarrobo);
+    font-weight: 500;
+    text-decoration: underline;
+    text-align: left;
+    cursor: pointer;
+}
+
+.enlace-detalle:hover {
+    color: var(--sipan-osc);
+}
+
+.catalogo-vacio {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--papel);
+    border: 1px dashed var(--sipan-osc);
+    border-radius: 16px;
+}
+
+.catalogo-vacio[hidden] {
+    display: none;
+}
+
+/* ---------- Carrito ---------- */
+.pedido-box {
+    background-color: #fff;
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(89, 53, 31, 0.08);
+}
+
+.subtitulo-caja {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.item-pedido {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--linea);
+}
+
+.item-pedido .info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-pedido .info strong {
+    display: block;
+}
+
+.item-pedido .info small {
+    color: var(--suave);
+}
+
+.item-pedido .subtotal {
+    min-width: 76px;
+    text-align: right;
+    font-weight: 700;
+}
+
+.cantidad {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--sipan-osc);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.cantidad button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: var(--papel);
+    color: var(--algarrobo);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+.cantidad button:hover {
+    background: #f3e2bd;
+}
+
+.cantidad span {
+    min-width: 34px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.btn-quitar {
+    border: 0;
+    background: none;
+    color: var(--aji);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    padding: 4px;
+}
+
+.total-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 18px 0 8px;
+    font-size: 1.2rem;
+}
+
+.total-fila strong {
+    font-family: var(--f-titulo);
+    font-size: 1.7rem;
+    color: var(--algarrobo);
+}
+
+.opcion-entrega {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+    background: var(--papel);
+    border: 1px solid #dfc8a7;
+    border-radius: 12px;
+    cursor: pointer;
+    height: 100%;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.opcion-entrega:has(input:checked) {
+    border-color: var(--sipan-osc);
+    background-color: #f8edda;
+}
+
+.opcion-entrega input {
+    margin-top: 4px;
+}
+
+.form-check-input:checked {
+    background-color: var(--algarrobo);
+    border-color: var(--algarrobo);
+}
+
+.delivery-box {
+    background-color: var(--papel);
+    padding: 20px;
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+}
+
+#datosDelivery[hidden] {
+    display: none !important;
+}
+
+.pedido-box .form-control,
+.pedido-box .form-select,
+#formContacto .form-control {
+    border-radius: 10px;
+    border-color: #dfc8a7;
+}
+
+/* ---------- Contacto ---------- */
+.contacto {
+    background-color: var(--manjar);
+}
+
+#formContacto {
+    background-color: #fff;
+    padding: 34px;
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(89, 53, 31, 0.08);
+}
+
+/* ---------- Modales ---------- */
+.modal-content {
+    border: 0;
+    border-radius: 18px;
+    background: var(--papel);
+}
+
+.modal-title {
+    font-size: 1.35rem;
+}
+
+.detalle-imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Comprobante */
+.comprobante-cabecera {
+    text-align: center;
+    border-bottom: 2px dashed var(--sipan-osc);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.comprobante-cabecera h4 {
+    margin-bottom: 2px;
+}
+
+.comprobante-numero {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.comprobante-datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin-bottom: 14px;
+}
+
+.comprobante-datos dt {
+    font-weight: 500;
+    color: var(--suave);
+}
+
+.comprobante-datos dd {
+    margin: 0;
+    text-align: right;
+}
+
+.comprobante-tabla {
+    width: 100%;
+    border-top: 1px solid var(--linea);
+    margin-bottom: 10px;
+}
+
+.comprobante-tabla td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--linea);
+    vertical-align: top;
+}
+
+.comprobante-tabla td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.comprobante-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.comprobante-nota {
+    font-size: 0.9rem;
+    color: var(--suave);
+    background: var(--manjar);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+}
+
+/* ---------- Avisos ---------- */
+.aviso {
+    background: var(--cacao);
+    color: var(--manjar);
+    border-radius: 12px;
+    border: 1px solid var(--sipan-osc);
+}
+
+/* ---------- Pie de página ---------- */
+.footer {
+    background-color: var(--cacao);
+    color: var(--manjar);
+    padding: 0 15px 35px;
+}
+
+.footer .greca {
+    margin-top: 0;
+}
+
+.footer h4 {
+    color: var(--sipan);
+}
+
+.footer-nota {
+    color: #cdb89b;
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .portada {
+        padding-top: 60px;
+    }
+
+    .greca {
+        margin-top: 55px;
+    }
+
+    .pedido-box {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .seccion {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .ticket {
+        padding: 26px 22px;
+    }
+
+    .pedido-box {
+        padding: 20px;
+    }
+
+    #formContacto {
+        padding: 22px;
+    }
+
+    .item-pedido {
+        flex-wrap: wrap;
+    }
+
+    .item-pedido .info {
+        flex-basis: 100%;
+    }
+
+    .btn-carrito span:first-child {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- Impresión del comprobante ---------- */
+@media print {
+    body > *:not(#modalComprobante) {
+        display: none !important;
+    }
+
+    #modalComprobante {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    #modalComprobante .modal-dialog {
+        max-width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    #modalComprobante .modal-content {
+        border: 0;
+        box-shadow: none;
+    }
+
+    #modalComprobante .modal-dialog-scrollable .modal-body {
+        overflow: visible;
+    }
+
+    .modal-backdrop,
+    .no-print {
+        display: none !important;
+    }
+}

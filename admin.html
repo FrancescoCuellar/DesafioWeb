@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | Dulcería El Norteño</title>
+  <style>
+    :root {
+      --bg: #f6efe2;
+      --surface: #fffdf9;
+      --surface-alt: #efe4cf;
+      --ink: #2b1810;
+      --muted: #6e4f3f;
+      --accent: #b8412f;
+      --accent-dark: #8e2d1f;
+      --gold: #c98f2b;
+      --border: #decba9;
+      --ok: #1f6f43;
+      --danger: #a62626;
+      --shadow: 0 10px 28px rgba(43, 24, 16, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header {
+      background: #2b1810;
+      color: #fffdf9;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand span { font-size: 0.82rem; color: #f3d79c; display: block; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-ghost { background: rgba(255, 253, 249, 0.1); color: #fffdf9; border-color: rgba(255, 253, 249, 0.25); }
+    .btn-danger { background: #fbe9e9; color: var(--danger); border-color: #e6b8b8; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    main { max-width: 1220px; margin: 24px auto; padding: 0 18px 48px; }
+
+    .login-wrap {
+      max-width: 410px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-wrap h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .login-wrap p { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; display: none; }
+    .msg.error { display: block; background: #fdecec; color: var(--danger); border: 1px solid #f0bcbc; }
+    .msg.ok { display: block; background: #e9f7ef; color: var(--ok); border: 1px solid #b7e4c7; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; color: var(--muted); cursor: pointer; }
+    .tab-btn.active { background: var(--surface); color: var(--accent); border-color: var(--border); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat-card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+    .stat-card .value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1; }
+    .toolbar input, .toolbar select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 0.9rem; }
+    .toolbar input { min-width: 220px; }
+
+    .orders-list { display: grid; gap: 12px; }
+    .order-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff; }
+    .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed var(--border); margin-bottom: 10px; }
+    .order-num { font-weight: 800; font-size: 1rem; color: var(--accent-dark); }
+    .order-meta { font-size: 0.84rem; color: var(--muted); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #efe4cf; color: #2b1810; }
+    .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 10px; font-size: 0.9rem; }
+    .order-items { background: var(--surface); border: 1px solid var(--surface-alt); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; }
+    .order-items ul { margin: 4px 0 0; padding-left: 18px; }
+    .order-captura { margin-top: 10px; font-size: 0.88rem; }
+    .order-captura img { display: block; margin-top: 6px; max-width: 220px; max-height: 160px; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; }
+    .order-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--surface-alt); }
+    .order-total { font-size: 1.05rem; font-weight: 800; }
+
+    .products-layout { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .products-layout { grid-template-columns: 1fr; } }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; }
+    th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); background: var(--surface); }
+
+    .prod-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); background: var(--surface-alt); display: grid; place-items: center; font-size: 1.25rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .check-row input { width: auto; }
+    .hidden { display: none !important; }
+    .empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <h1>Dulcería El Norteño — Panel Administrador</h1>
+        <span>Gestión de pedidos, catálogo y mensajes en tiempo real</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="/">Ver tienda</a>
+      <button id="btnLogout" class="btn btn-ghost btn-sm hidden" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginSection" class="login-wrap">
+      <h2>Acceso de administrador</h2>
+      <p>Ingresa tu contraseña para administrar los pedidos y productos de la dulcería.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="passwordInput">Contraseña</label>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" type="submit" style="width: 100%;">Ingresar al panel</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="label">Total pedidos</div>
+          <div id="statTotalPedidos" class="value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Pedidos nuevos</div>
+          <div id="statNuevos" class="value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">En preparación / Listos</div>
+          <div id="statActivos" class="value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Ventas (no canceladas)</div>
+          <div id="statVentas" class="value">S/ 0.00</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabPedidos" class="tab-btn active" type="button">Pedidos</button>
+        <button id="tabProductos" class="tab-btn" type="button">Productos</button>
+        <button id="tabMensajes" class="tab-btn" type="button">Mensajes</button>
+      </div>
+
+      <div id="panelPedidos" class="panel">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="buscarPedido" type="search" placeholder="Buscar por código (EN-...), cliente, celular o distrito..." />
+            <select id="filtroEstado">
+              <option value="">Todos los estados</option>
+              <option value="Nuevo">Nuevo</option>
+              <option value="En preparación">En preparación</option>
+              <option value="Listo">Listo</option>
+              <option value="Entregado">Entregado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+          <button id="btnRefrescarPedidos" class="btn btn-secondary btn-sm" type="button">Actualizar pedidos</button>
+        </div>
+        <div id="pedidosMsg" class="msg"></div>
+        <div id="listaPedidos" class="orders-list"></div>
+      </div>
+
+      <div id="panelProductos" class="panel hidden">
+        <div class="products-layout">
+          <div>
+            <h2 id="formProductoTitulo" style="margin: 0 0 12px; font-size: 1.1rem;">Nuevo producto</h2>
+            <form id="productoForm">
+              <input id="prodId" type="hidden" />
+              <div class="field">
+                <label for="prodNombre">Nombre *</label>
+                <input id="prodNombre" type="text" maxlength="80" required placeholder="Ej. Alfajor de penca" />
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="prodCategoria">Categoría *</label>
+                  <input id="prodCategoria" type="text" maxlength="40" required placeholder="Ej. Alfajores" />
+                </div>
+                <div class="field">
+                  <label for="prodPrecio">Precio (S/) *</label>
+                  <input id="prodPrecio" type="number" step="0.01" min="0.01" max="9999" required placeholder="3.50" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="prodDescripcion">Descripción corta *</label>
+                <input id="prodDescripcion" type="text" maxlength="160" required placeholder="Resumen visible en la tarjeta" />
+              </div>
+              <div class="field">
+                <label for="prodDetalle">Detalle completo</label>
+                <textarea id="prodDetalle" maxlength="400" placeholder="Ingredientes, porción o presentación"></textarea>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="prodEmoji">Emoji</label>
+                  <input id="prodEmoji" type="text" maxlength="8" value="🍬" />
+                </div>
+                <div class="field">
+                  <label for="prodImagen">Ruta imagen</label>
+                  <input id="prodImagen" type="text" maxlength="120" placeholder="data/imagenes/..." />
+                </div>
+              </div>
+              <div class="field">
+                <label for="prodArchivoImagen">Subir imagen (JPG, PNG, WEBP — máx. 2 MB)</label>
+                <input id="prodArchivoImagen" type="file" accept="image/jpeg,image/png,image/webp" />
+              </div>
+              <div class="check-row">
+                <input id="prodDestacado" type="checkbox" />
+                <label for="prodDestacado" style="margin: 0;">Marcar como producto destacado</label>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btnGuardarProducto" class="btn btn-primary" type="submit">Guardar producto</button>
+                <button id="btnCancelarEdicion" class="btn btn-secondary hidden" type="button">Cancelar edición</button>
+              </div>
+              <div id="productoMsg" class="msg"></div>
+            </form>
+          </div>
+
+          <div>
+            <div class="toolbar">
+              <strong style="font-size: 1rem;">Catálogo actual</strong>
+              <button id="btnRefrescarProductos" class="btn btn-secondary btn-sm" type="button">Actualizar catálogo</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vista</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaProductos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelMensajes" class="panel hidden">
+        <div class="toolbar">
+          <strong style="font-size: 1rem;">Mensajes de contacto</strong>
+          <button id="btnRefrescarMensajes" class="btn btn-secondary btn-sm" type="button">Actualizar mensajes</button>
+        </div>
+        <div id="mensajesMsg" class="msg"></div>
+        <div id="listaMensajes" class="orders-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const btnLogout = document.getElementById("btnLogout");
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+
+    const tabPedidos = document.getElementById("tabPedidos");
+    const tabProductos = document.getElementById("tabProductos");
+    const tabMensajes = document.getElementById("tabMensajes");
+    const panelPedidos = document.getElementById("panelPedidos");
+    const panelProductos = document.getElementById("panelProductos");
+    const panelMensajes = document.getElementById("panelMensajes");
+
+    const buscarPedido = document.getElementById("buscarPedido");
+    const filtroEstado = document.getElementById("filtroEstado");
+    const listaPedidos = document.getElementById("listaPedidos");
+    const pedidosMsg = document.getElementById("pedidosMsg");
+
+    const productoForm = document.getElementById("productoForm");
+    const formProductoTitulo = document.getElementById("formProductoTitulo");
+    const btnCancelarEdicion = document.getElementById("btnCancelarEdicion");
+    const productoMsg = document.getElementById("productoMsg");
+    const tablaProductos = document.getElementById("tablaProductos");
+
+    const listaMensajes = document.getElementById("listaMensajes");
+    const mensajesMsg = document.getElementById("mensajesMsg");
+
+    const ESTADOS_VALIDOS = ["Nuevo", "En preparación", "Listo", "Entregado", "Cancelado"];
+    const TIPOS_IMAGEN = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const MAX_IMAGEN_BYTES = 2 * 1024 * 1024;
+
+    let estadosDisponibles = [...ESTADOS_VALIDOS];
+    let pedidosCache = [];
+    let productosCache = [];
+    let mensajesCache = [];
+
+    function mostrarMensaje(el, texto, tipo = "error") {
+      el.textContent = texto;
+      el.className = `msg ${tipo}`;
+    }
+
+    function ocultarMensaje(el) {
+      el.textContent = "";
+      el.className = "msg";
+    }
+
+    function escapar(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "\u0026amp;")
+        .replace(/</g, "\u0026lt;")
+        .replace(/>/g, "\u0026gt;")
+        .replace(/"/g, "\u0026quot;");
+    }
+
+    function formatoSoles(monto) {
+      return `S/ ${Number(monto || 0).toFixed(2)}`;
+    }
+
+    async function apiFetch(url, opciones = {}) {
+      let resp;
+      try {
+        resp = await fetch(url, { credentials: "same-origin", ...opciones });
+      } catch {
+        throw new Error("No se pudo conectar con el servidor.");
+      }
+
+      const esJson = (resp.headers.get("content-type") || "").includes("application/json");
+      const datos = esJson ? await resp.json().catch(() => null) : null;
+
+      if (!resp.ok) {
+        if (resp.status === 401 && !url.endsWith("/api/admin/login")) {
+          mostrarLogin();
+        }
+        throw new Error(datos?.error || `Error HTTP ${resp.status}`);
+      }
+      return datos;
+    }
+
+    function mostrarLogin() {
+      dashboardSection.classList.add("hidden");
+      btnLogout.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    }
+
+    async function mostrarPanel() {
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      btnLogout.classList.remove("hidden");
+      await Promise.all([cargarPedidos(), cargarProductos(), cargarMensajes()]);
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      ocultarMensaje(loginMsg);
+      try {
+        await apiFetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: document.getElementById("passwordInput").value })
+        });
+        loginForm.reset();
+        await mostrarPanel();
+      } catch (err) {
+        mostrarMensaje(loginMsg, err.message, "error");
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      try {
+        await apiFetch("/api/admin/logout", { method: "POST" });
+      } finally {
+        mostrarLogin();
+      }
+    });
+
+    function activarPestana(activa) {
+      tabPedidos.classList.toggle("active", activa === "pedidos");
+      tabProductos.classList.toggle("active", activa === "productos");
+      tabMensajes.classList.toggle("active", activa === "mensajes");
+      panelPedidos.classList.toggle("hidden", activa !== "pedidos");
+      panelProductos.classList.toggle("hidden", activa !== "productos");
+      panelMensajes.classList.toggle("hidden", activa !== "mensajes");
+    }
+
+    tabPedidos.addEventListener("click", () => activarPestana("pedidos"));
+    tabProductos.addEventListener("click", () => activarPestana("productos"));
+    tabMensajes.addEventListener("click", () => activarPestana("mensajes"));
+
+    function actualizarEstadisticas() {
+      document.getElementById("statTotalPedidos").textContent = pedidosCache.length;
+      document.getElementById("statNuevos").textContent = pedidosCache.filter((p) => p.estado === "Nuevo").length;
+      document.getElementById("statActivos").textContent = pedidosCache.filter(
+        (p) => p.estado === "En preparación" || p.estado === "Listo"
+      ).length;
+      const ventas = pedidosCache
+        .filter((p) => p.estado !== "Cancelado")
+        .reduce((acc, p) => acc + Number(p.total || 0), 0);
+      document.getElementById("statVentas").textContent = formatoSoles(ventas);
+    }
+
+    function renderPedidos() {
+      const consulta = buscarPedido.value.trim().toLowerCase();
+      const estadoSel = filtroEstado.value;
+      const filtrados = pedidosCache.filter((p) => {
+        if (estadoSel && p.estado !== estadoSel) return false;
+        if (!consulta) return true;
+        return [p.numero, p.nombre, p.telefono, p.distrito, p.direccion, p.pago, p.tipoEntrega]
+          .join(" ").toLowerCase().includes(consulta);
+      });
+
+      if (!filtrados.length) {
+        listaPedidos.innerHTML = `<div class="empty">No hay pedidos que coincidan con el filtro.</div>`;
+        return;
+      }
+
+      listaPedidos.innerHTML = filtrados.map((p) => {
+        const opcionesEstado = estadosDisponibles
+          .map((est) => `<option value="${escapar(est)}" ${p.estado === est ? "selected" : ""}>${escapar(est)}</option>`)
+          .join("");
+        const itemsHtml = (p.items || [])
+          .map((item) => `<li>${escapar(item.nombre)} × ${Number(item.cantidad)} — ${formatoSoles(item.subtotal)}</li>`)
+          .join("");
+        const entregaDetalle = p.tipoEntrega === "Delivery"
+          ? `${escapar(p.direccion)} (${escapar(p.distrito)})${p.referencia ? ` · Ref: ${escapar(p.referencia)}` : ""}`
+          : "Recojo en tienda";
+
+        const capturaHtml = p.comprobantePago
+          ? `<div class="order-captura">
+               <strong>Captura de Yape / Plin:</strong>
+               <a href="/${escapar(p.comprobantePago)}" target="_blank" rel="noopener">Abrir imagen</a>
+               <img src="/${escapar(p.comprobantePago)}" alt="Captura de pago de ${escapar(p.numero)}" />
+             </div>`
+          : "";
+
+        return `
+          <article class="order-card">
+            <div class="order-top">
+              <div>
+                <span class="order-num">${escapar(p.numero)}</span>
+                <span class="order-meta"> · ${escapar(p.fecha || p.creado || "")}</span>
+              </div>
+              <span class="badge">${escapar(p.estado)}</span>
+            </div>
+            <div class="order-grid">
+              <div><strong>Cliente:</strong> ${escapar(p.nombre)}</div>
+              <div><strong>Celular:</strong> ${escapar(p.telefono)}</div>
+              <div><strong>Pago:</strong> ${escapar(p.pago)}</div>
+              <div><strong>Entrega:</strong> ${entregaDetalle}</div>
+            </div>
+            <div class="order-items">
+              <strong>Productos solicitados:</strong>
+              <ul>${itemsHtml}</ul>
+            </div>
+            ${capturaHtml}
+            <div class="order-bottom">
+              <div class="order-total">Total: ${formatoSoles(p.total)}</div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="estado-${escapar(p.numero)}" class="order-meta">Estado:</label>
+                <select id="estado-${escapar(p.numero)}" data-pedido="${escapar(p.numero)}" class="select-estado">
+                  ${opcionesEstado}
+                </select>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      listaPedidos.querySelectorAll(".select-estado").forEach((sel) => {
+        sel.addEventListener("change", async (e) => {
+          const numero = e.target.getAttribute("data-pedido");
+          const nuevoEstado = e.target.value;
+          ocultarMensaje(pedidosMsg);
+          try {
+            await apiFetch(`/api/admin/pedidos/${encodeURIComponent(numero)}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ estado: nuevoEstado })
+            });
+            const pedido = pedidosCache.find((item) => item.numero === numero);
+            if (pedido) pedido.estado = nuevoEstado;
+            actualizarEstadisticas();
+            renderPedidos();
+            mostrarMensaje(pedidosMsg, `Pedido ${numero} actualizado a "${nuevoEstado}".`, "ok");
+          } catch (err) {
+            mostrarMensaje(pedidosMsg, err.message, "error");
+            await cargarPedidos();
+          }
+        });
+      });
+    }
+
+    async function cargarPedidos() {
+      try {
+        const datos = await apiFetch("/api/admin/pedidos");
+        pedidosCache = Array.isArray(datos) ? datos : [];
+        actualizarEstadisticas();
+        renderPedidos();
+      } catch (err) {
+        mostrarMensaje(pedidosMsg, err.message, "error");
+      }
+    }
+
+    buscarPedido.addEventListener("input", renderPedidos);
+    filtroEstado.addEventListener("change", renderPedidos);
+    document.getElementById("btnRefrescarPedidos").addEventListener("click", cargarPedidos);
+
+    function resetFormularioProducto() {
+      productoForm.reset();
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodEmoji").value = "🍬";
+      document.getElementById("prodArchivoImagen").value = "";
+      formProductoTitulo.textContent = "Nuevo producto";
+      btnCancelarEdicion.classList.add("hidden");
+    }
+
+    btnCancelarEdicion.addEventListener("click", () => {
+      resetFormularioProducto();
+      ocultarMensaje(productoMsg);
+    });
+
+    function renderProductos() {
+      if (!productosCache.length) {
+        tablaProductos.innerHTML = `<tr><td colspan="5" class="empty">No hay productos registrados.</td></tr>`;
+        return;
+      }
+
+      tablaProductos.innerHTML = productosCache.map((prod) => {
+        const miniatura = prod.imagen
+          ? `<img class="prod-thumb" src="/${escapar(prod.imagen)}" alt="${escapar(prod.nombre)}" />`
+          : `<div class="prod-thumb">${escapar(prod.emoji || "🍬")}</div>`;
+        return `
+          <tr>
+            <td>${miniatura}</td>
+            <td>
+              <strong>${escapar(prod.nombre)}</strong>
+              ${prod.destacado ? `<span class="badge" style="margin-left: 6px;">Destacado</span>` : ""}
+              <div class="order-meta">${escapar(prod.descripcion)}</div>
+            </td>
+            <td>${escapar(prod.categoria)}</td>
+            <td><strong>${formatoSoles(prod.precio)}</strong></td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn btn-secondary btn-sm btn-editar" data-id="${prod.id}" type="button">Editar</button>
+                <button class="btn btn-danger btn-sm btn-eliminar" data-id="${prod.id}" type="button">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tablaProductos.querySelectorAll(".btn-editar").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          const prod = productosCache.find((p) => Number(p.id) === id);
+          if (!prod) return;
+          ocultarMensaje(productoMsg);
+          document.getElementById("prodId").value = prod.id;
+          document.getElementById("prodNombre").value = prod.nombre || "";
+          document.getElementById("prodCategoria").value = prod.categoria || "";
+          document.getElementById("prodPrecio").value = prod.precio ?? "";
+          document.getElementById("prodDescripcion").value = prod.descripcion || "";
+          document.getElementById("prodDetalle").value = prod.detalle || "";
+          document.getElementById("prodEmoji").value = prod.emoji || "🍬";
+          document.getElementById("prodImagen").value = prod.imagen || "";
+          document.getElementById("prodArchivoImagen").value = "";
+          document.getElementById("prodDestacado").checked = Boolean(prod.destacado);
+          formProductoTitulo.textContent = `Editar producto #${prod.id}`;
+          btnCancelarEdicion.classList.remove("hidden");
+        });
+      });
+
+      tablaProductos.querySelectorAll(".btn-eliminar").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.getAttribute("data-id"));
+          const prod = productosCache.find((p) => Number(p.id) === id);
+          if (!confirm(`¿Eliminar "${prod?.nombre || "este producto"}" del catálogo?`)) return;
+          ocultarMensaje(productoMsg);
+          try {
+            await apiFetch(`/api/admin/productos/${id}`, { method: "DELETE" });
+            if (Number(document.getElementById("prodId").value) === id) resetFormularioProducto();
+            await cargarProductos();
+            mostrarMensaje(productoMsg, "Producto eliminado correctamente.", "ok");
+          } catch (err) {
+            mostrarMensaje(productoMsg, err.message, "error");
+          }
+        });
+      });
+    }
+
+    async function cargarProductos() {
+      try {
+        const datos = await apiFetch("/api/productos");
+        productosCache = Array.isArray(datos) ? datos : [];
+        renderProductos();
+      } catch (err) {
+        mostrarMensaje(productoMsg, err.message, "error");
+      }
+    }
+
+    productoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      ocultarMensaje(productoMsg);
+      const id = document.getElementById("prodId").value;
+      const nombre = document.getElementById("prodNombre").value.trim();
+      const archivoInput = document.getElementById("prodArchivoImagen");
+      let imagenRuta = document.getElementById("prodImagen").value.trim();
+
+      try {
+        if (archivoInput.files && archivoInput.files[0]) {
+          const archivo = archivoInput.files[0];
+          if (!TIPOS_IMAGEN.has(archivo.type)) {
+            throw new Error("Solo se permiten imágenes JPG, PNG o WEBP.");
+          }
+          if (archivo.size > MAX_IMAGEN_BYTES) {
+            throw new Error("La imagen no debe superar los 2 MB.");
+          }
+          const subida = await apiFetch(`/api/admin/imagen?nombre=${encodeURIComponent(nombre || "producto")}`, {
+            method: "POST",
+            headers: { "Content-Type": archivo.type },
+            body: archivo
+          });
+          imagenRuta = subida.ruta;
+          document.getElementById("prodImagen").value = imagenRuta;
+        }
+
+        const payload = {
+          nombre,
+          categoria: document.getElementById("prodCategoria").value.trim(),
+          precio: Number(document.getElementById("prodPrecio").value),
+          descripcion: document.getElementById("prodDescripcion").value.trim(),
+          detalle: document.getElementById("prodDetalle").value.trim(),
+          emoji: document.getElementById("prodEmoji").value.trim() || "🍬",
+          imagen: imagenRuta,
+          destacado: document.getElementById("prodDestacado").checked
+        };
+
+        if (id) {
+          await apiFetch(`/api/admin/productos/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          mostrarMensaje(productoMsg, "Producto actualizado correctamente.", "ok");
+        } else {
+          await apiFetch("/api/admin/productos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          mostrarMensaje(productoMsg, "Producto agregado al catálogo.", "ok");
+        }
+
+        resetFormularioProducto();
+        await cargarProductos();
+      } catch (err) {
+        mostrarMensaje(productoMsg, err.message, "error");
+      }
+    });
+
+    document.getElementById("btnRefrescarProductos").addEventListener("click", cargarProductos);
+
+    function renderMensajes() {
+      if (!mensajesCache.length) {
+        listaMensajes.innerHTML = `<div class="empty">No hay mensajes de contacto registrados.</div>`;
+        return;
+      }
+
+      listaMensajes.innerHTML = mensajesCache.map((m) => `
+        <article class="order-card">
+          <div class="order-top">
+            <div>
+              <strong>${escapar(m.nombre)}</strong>
+              <span class="order-meta"> · ${escapar(m.correo)}</span>
+            </div>
+            <span class="order-meta">${escapar(m.fecha || m.creado || "")}</span>
+          </div>
+          <div style="white-space: pre-wrap;">${escapar(m.mensaje)}</div>
+        </article>
+      `).join("");
+    }
+
+    async function cargarMensajes() {
+      try {
+        const datos = await apiFetch("/api/admin/contactos");
+        mensajesCache = Array.isArray(datos) ? datos : [];
+        renderMensajes();
+      } catch (err) {
+        mostrarMensaje(mensajesMsg, err.message, "error");
+      }
+    }
+
+    document.getElementById("btnRefrescarMensajes").addEventListener("click", cargarMensajes);
+
+    (async function init() {
+      try {
+        const sesion = await apiFetch("/api/admin/sesion");
+        if (Array.isArray(sesion?.estados)) {
+          const filtrados = sesion.estados.filter((s) => ESTADOS_VALIDOS.includes(s));
+          if (filtrados.length) estadosDisponibles = filtrados;
+        }
+        await mostrarPanel();
+      } catch {
+        mostrarLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
